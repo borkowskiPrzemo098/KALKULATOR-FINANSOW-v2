@@ -15,8 +15,14 @@ export default function MobileNav({ isAdmin }: { isAdmin: boolean }) {
   ];
 
   return (
+    // position: sticky (nie fixed) — na telefonie pasek adresu przeglądarki
+    // chowa się/pokazuje przy scrollu, zmieniając widoczną wysokość ekranu.
+    // "fixed" pozycjonuje się względem statycznego, "dużego" viewportu, więc
+    // gdy pasek przeglądarki wracał (scroll w górę), ten element zostawał
+    // przypięty POD nim, niewidoczny. "sticky" w kolumnie flex o wysokości
+    // min-h-dvh poprawnie śledzi faktycznie widoczny dół ekranu.
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-canvas-raised/90 backdrop-blur-lg sm:hidden"
+      className="sticky bottom-0 z-40 border-t border-border bg-canvas-raised/90 backdrop-blur-lg sm:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       aria-label="Nawigacja"
     >

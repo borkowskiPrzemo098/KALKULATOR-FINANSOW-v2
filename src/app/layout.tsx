@@ -30,7 +30,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <ThemeScript />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      {/* min-h-dvh (dynamic viewport height), nie min-h-full/100vh — na
+          telefonie pasek przeglądarki chowa się i pokazuje przy scrollu,
+          co zmienia widoczną wysokość ekranu. 100vh ignoruje to i liczy od
+          "dużego", statycznego viewportu, dlatego dolny pasek nawigacji
+          (position: sticky w (app)/layout.tsx) potrafił chować się pod
+          paskiem przeglądarki przy scrollowaniu w górę. */}
+      <body className="min-h-dvh flex flex-col">{children}</body>
     </html>
   );
 }

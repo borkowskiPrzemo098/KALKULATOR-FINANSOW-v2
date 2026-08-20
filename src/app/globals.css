@@ -85,6 +85,13 @@ body {
      3D) nie ma prawa poszerzyć strony i wywołać przewijania w bok. */
   overflow-x: hidden;
   max-width: 100%;
+  /* Wyłącza podwójne-tapnięcie-żeby-zoomować w całej aplikacji (nie tylko
+     na przyciskach/linkach) — przypadkowe podwójne dotknięcie karty czy
+     listy transakcji potrafiło uruchomić zoom przeglądarki, co wyglądało
+     jak "bujanie się" ekranu w lewo-prawo. Pinch-zoom (dwoma palcami)
+     zostaje w pełni dostępny — to ograniczenie dotyczy tylko gestu
+     podwójnego tapnięcia. */
+  touch-action: manipulation;
 }
 
 body {
@@ -103,6 +110,15 @@ textarea {
   color: #171412;
   background-color: #f0eade;
   font-family: var(--font-stack);
+  /* iOS/niektóre Androidy same dozoomowują stronę przy wejściu w pole
+     tekstowe, jeśli jego font-size < 16px — u nas większość pól ma
+     text-sm (14px). Efekt: dotknięcie pola nagle "skacze"/skaluje cały
+     ekran, a po wyjściu z pola wraca, co wygląda jak bujanie w lewo-prawo.
+     16px to minimum, poniżej którego telefon uznaje, że trzeba dozoomować
+     — to jedyny niezawodny sposób, żeby to wyłączyć (nie da się samym
+     viewport meta, bo user-scalable=no/maximum-scale blokuje pinch-zoom
+     wszędzie, nie tylko przy polach — zła zamiana dla dostępności). */
+  font-size: 16px;
 }
 
 input::placeholder,

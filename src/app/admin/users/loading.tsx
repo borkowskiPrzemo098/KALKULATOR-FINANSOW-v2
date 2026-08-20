@@ -4,7 +4,7 @@ import { MarkIcon } from "@/components/icons";
 // szkielet odtwarza tę samą ramę, żeby przejście nie "skakało".
 export default function AdminUsersLoading() {
   return (
-    <div className="min-h-screen bg-canvas">
+    <div className="flex min-h-dvh flex-col bg-canvas">
       <header className="border-b border-border">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-5">
           <div className="flex items-center gap-2.5 text-ink">
@@ -15,7 +15,7 @@ export default function AdminUsersLoading() {
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-4xl px-6 py-10 pb-28 sm:pb-10">
+      <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-10 pb-28 sm:pb-10">
         <div className="animate-pulse space-y-6">
           <div className="h-8 w-48 rounded bg-surface-hover" />
           <div className="rounded-2xl border border-border bg-canvas-raised">

@@ -20,8 +20,12 @@ export default async function AppLayout({
   // logowaniu) — bez dodatkowego zapytania do bazy przy KAŻDEJ nawigacji.
   // To tylko wyświetlenie w interfejsie; każda faktyczna akcja admina
   // i tak weryfikuje uprawnienia świeżo z bazy (patrz requireAdmin()).
+  // min-h-dvh + flex-col + <main> jako flex-1: dolny pasek nawigacji
+  // (MobileNav, position: sticky) siedzi zawsze na końcu tej kolumny i
+  // poprawnie śledzi widoczny (a nie "duży", statyczny) dół ekranu —
+  // patrz komentarz w MobileNav.
   return (
-    <div className="min-h-screen bg-canvas">
+    <div className="flex min-h-dvh flex-col bg-canvas">
       <header className="border-b border-border">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-5">
           <Link href="/dashboard" className="flex items-center gap-2.5 text-ink">
@@ -61,7 +65,7 @@ export default async function AppLayout({
           </Link>
         </div>
       </header>
-      <main className="mx-auto max-w-4xl px-6 py-10 pb-28 sm:pb-10">{children}</main>
+      <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-10 pb-28 sm:pb-10">{children}</main>
       <MobileNav isAdmin={session.isAdmin} />
     </div>
   );
